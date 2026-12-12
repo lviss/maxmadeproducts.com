@@ -19,10 +19,12 @@
               <div class="post-details">
                 <h2>{{ .Title }}</h2>
 		<span>
-		  {{ if .Parent }}
+		  <!--{{ if .Parent }}
                     <span class="post-category">{{ .Parent.Title }}</span> -
                   {{ end }}
 		  <time class="post-date">{{ .Date.Format "January 2, 2006" }}</time>
+		  -->
+		  <span class="post-item-number">Item No. {{ .Params.ID }}</span>
 		</span>
               </div>
               
