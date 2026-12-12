@@ -1,7 +1,7 @@
 +++
 date = '2026-12-12T14:46:07-08:00'
 draft = false
-title = 'Piece 00033'
+title = 'Mission-Style Desk'
 id = '00033'
 contact = 'Lane'
 +++

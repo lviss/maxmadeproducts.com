@@ -1,7 +1,7 @@
 +++
 date = '2026-12-12T14:46:07-08:00'
 draft = false
-title = 'Piece 00032'
+title = 'Chess Board With Compound Motion Drawers'
 id = '00032'
 contact = 'Lane'
 +++
