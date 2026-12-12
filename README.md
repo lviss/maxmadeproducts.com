@@ -10,12 +10,18 @@ This repo holds the source files for [maxmadeproducts.com](https://maxmadeproduc
 2. Open a terminal and run:
 
    ```
-   git clone https://github.com/lviss/maxmadeproducts.com.git
+   git clone --recurse-submodules https://github.com/lviss/maxmadeproducts.com.git
    ```
+
+   The site's visual theme lives in a separate repo that Git tracks as a "submodule" — the
+   `--recurse-submodules` flag fetches it along with everything else. (Already cloned without it?
+   Run `git submodule update --init --recursive` from inside the `maxmadeproducts.com` folder to
+   fetch the theme afterwards.) Skipping this step doesn't show an error — it just makes the site
+   preview as a blank white page, so it's easy to miss.
 
 3. This creates a `maxmadeproducts.com` folder with everything in it.
 
-If you'd rather not touch the terminal at all, [GitHub Desktop](https://desktop.github.com) does the same thing with buttons and windows instead of typed commands — it's a friendlier way to clone the repo, make changes, and open pull requests (see [Submit a PR](#submit-a-pr) below).
+If you'd rather not touch the terminal at all, [GitHub Desktop](https://desktop.github.com) does the same thing with buttons and windows instead of typed commands — it's a friendlier way to clone the repo, make changes, and open pull requests (see [Submit a PR](#submit-a-pr) below). GitHub Desktop fetches submodules automatically, so this blank-page issue doesn't apply there.
 
 ## Install Hugo
 
