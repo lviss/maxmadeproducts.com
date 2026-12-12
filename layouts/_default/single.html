@@ -10,6 +10,9 @@
     {{ with .Params.id }}
       <p class="item-id">Item No. {{ . }}</p>
     {{ end }}
+    {{ with .Params.contact }}
+      <p class="item-contact">For info, contact {{ . }}</p>
+    {{ end }}
     <div class="page-content">
       {{ .Content }}
     </div>

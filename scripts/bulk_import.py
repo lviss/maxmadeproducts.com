@@ -32,14 +32,16 @@ def highest_existing_id(content_dir: Path) -> int:
     return highest
 
 
-def build_front_matter(piece_id: str, title: str, image_name: str) -> str:
+def build_front_matter(piece_id: str, title: str, image_name: str, contact: str | None) -> str:
     date = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
+    contact_line = f"contact = '{contact}'\n" if contact else ""
     return (
         "+++\n"
         f"date = '{date}'\n"
         "draft = false\n"
         f"title = '{title}'\n"
         f"id = '{piece_id}'\n"
+        f"{contact_line}"
         "+++\n"
         f'![{title}]({image_name} "{title}")\n'
     )
@@ -53,6 +55,12 @@ def main() -> int:
         type=Path,
         default=CONTENT_DIR,
         help="Content directory to import into (default: content/)",
+    )
+    parser.add_argument(
+        "--contact",
+        type=str,
+        default=None,
+        help="Optional contact name to write into each new piece's front matter",
     )
     args = parser.parse_args()
 
@@ -85,7 +93,7 @@ def main() -> int:
         bundle_dir.mkdir(parents=True)
         shutil.copy2(image_path, bundle_dir / image_path.name)
         (bundle_dir / "index.md").write_text(
-            build_front_matter(piece_id, title, image_path.name), encoding="utf-8"
+            build_front_matter(piece_id, title, image_path.name, args.contact), encoding="utf-8"
         )
 
         created.append(slug)
