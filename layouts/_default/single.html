@@ -7,6 +7,9 @@
       {{ end }}
       <h1 class="title">{{ .Title }}</h1>
     </div>
+    {{ with .Params.id }}
+      <p class="item-id">Item No. {{ . }}</p>
+    {{ end }}
     <div class="page-content">
       {{ .Content }}
     </div>
