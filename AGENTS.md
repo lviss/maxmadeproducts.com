@@ -8,9 +8,9 @@ This file is the project's committed home for project-intrinsic agent knowledge:
 
 Hugo static site (theme: PaperMod, vendored as a git submodule at `themes/papermod` — run
 `git submodule update --init --recursive` after cloning). Deploys to GitHub Pages via
-`.github/workflows/hugo.yml` on every push to `main` (or manual `workflow_dispatch`); that
-workflow has no `pull_request` trigger, so PR branches never get a build/deploy run — only a
-merge to `main` triggers a real deploy.
+`.github/workflows/hugo.yml` on every push to `main` (or manual `workflow_dispatch`); there is
+no `pull_request` trigger, so PR branches never get a CI run — only a merge to `main` triggers
+a real deploy.
 
 - `resources/` is a pure Hugo image-processing cache (hashed filenames under `resources/_gen/`)
   with nothing hand-authored in it — it's fully gitignored, along with `/public/` (build output)
