@@ -1,7 +1,7 @@
 +++
 date = '2026-12-12T13:12:45-08:00'
 draft = false
-title = 'Piece 00023'
+title = 'Acrylic Art'
 id = '00023'
 +++
 ![Piece 00023](signal-2026-12-12-09-05-18-972.jpg "Piece 00023")
