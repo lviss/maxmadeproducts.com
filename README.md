@@ -1,6 +1,6 @@
 # Max Made Products
 
-This repo holds the source files for [maxmadeproducts.com](https://maxmadeproducts.com/) — the website showcasing things Max has made. You don't need to be a programmer to add a product here; this guide walks through it step by step.
+This repo holds the source files for [maxmadeproducts.com](https://maxmadeproducts.com/) — the website showcasing things Max has made. You don't need to be a programmer to add a piece here; this guide walks through it step by step.
 
 ## Clone the repo
 
@@ -33,28 +33,32 @@ brew install hugo
 
 On Windows or Linux, follow the [official docs](https://gohugo.io/installation/) for the option that matches your system.
 
-## Add a new product
+## Add a new piece
 
-1. Create a new folder for your product under `content/`, e.g. `content/my_new_product/`. Use lowercase words separated by underscores for the folder name.
-2. Inside your new product folder, create a file named `index.md` with this format at the top (this is called "front matter" — it's metadata Hugo reads before the product description):
+1. Create a new folder for your piece under `content/`, e.g. `content/my_new_piece/`. Use lowercase words separated by underscores for the folder name.
+2. Inside your new piece folder, create a file named `index.md` with this format at the top (this is called "front matter" — it's metadata Hugo reads before the piece description):
 
    ```
    +++
    date = '2026-09-10T08:01:51-07:00'
    draft = false
-   title = 'My new product'
+   title = 'My new piece'
+   id = '00028'
    +++
-   A description of the product goes here!
+   A description of the piece goes here!
    ```
 
-   - `date` — when the product was added (any reasonable date/time works).
-   - `draft` — set to `false` so the product actually appears on the live site. (If you leave it as `true`, it stays hidden from everyone except you previewing locally.)
-   - `title` — the product's name, shown on the site.
+   - `date` — when the piece was added (any reasonable date/time works).
+   - `draft` — set to `false` so the piece actually appears on the live site. (If you leave it as `true`, it stays hidden from everyone except you previewing locally.)
+   - `title` — the piece's name, shown on the site.
+   - `id` — a unique, permanent number for this piece (zero-padded, e.g. `00028`) so it can always be referenced by number. Never reuse or reassign an id once it's been given to a piece.
 
-3. To add a photo, drop the image file (e.g. `product.jpg`) into the same product folder as `index.md`, then reference it in the description like this:
+   Running `hugo new content/my_new_piece/index.md` fills in `date`, `title`, and the next free `id` for you automatically (it scans existing pieces for the highest `id` in use).
+
+3. To add a photo, drop the image file (e.g. `piece.jpg`) into the same piece folder as `index.md`, then reference it in the description like this:
 
    ```
-   ![A short description of the photo](product.jpg "A short description of the photo")
+   ![A short description of the photo](piece.jpg "A short description of the photo")
    ```
 
    Don't worry about metadata hidden in your photo (GPS location, phone/camera make and model,
@@ -63,6 +67,16 @@ On Windows or Linux, follow the [official docs](https://gohugo.io/installation/)
    never ends up on the public site. This only works for PRs opened from a branch of this repo
    (the flow both methods below produce) — a PR from a fork of this repo would need a maintainer
    to strip the image by hand before merging.
+
+## Add many pieces at once
+
+If you have a folder of photos to import in bulk (e.g. a batch export with no individual titles yet), run:
+
+```
+python3 scripts/bulk_import.py /path/to/folder-of-photos
+```
+
+This creates one `content/piece_NNNNN/` bundle per image, each with the next free `id`, today's date, `draft = false`, and a placeholder title like "Piece 00028" — rename the title and write a real description for each piece afterwards. Run it once per new batch of photos; running it again on the same folder will re-import the same photos under new ids.
 
 ## Preview locally
 
@@ -75,45 +89,45 @@ Before sharing your changes, you can see exactly how they'll look on the real si
    hugo server -D
    ```
 
-   The `-D` flag also shows any products still marked `draft = true`, so you can preview your work before you're ready to make it public.
+   The `-D` flag also shows any pieces still marked `draft = true`, so you can preview your work before you're ready to make it public.
 3. Hugo will print a local address, usually `http://localhost:1313/` — open that in your browser to see the site.
 4. Leave the command running while you edit; the preview updates automatically as you save changes. Press `Ctrl+C` in the terminal to stop it when you're done.
 
 ## Submit a PR
 
-Once your product entry looks good, it needs to be reviewed before it goes live. This happens through a "pull request" (or "PR") — a request to merge your changes into the live site, which the repo owner (Lane) reviews and approves before anything is published.
+Once your piece entry looks good, it needs to be reviewed before it goes live. This happens through a "pull request" (or "PR") — a request to merge your changes into the live site, which the repo owner (Lane) reviews and approves before anything is published.
 
 **Easiest way — no terminal needed:**
 
 1. On GitHub, navigate to the file or folder you want to add or change (or use "Add file" to create a new one).
-2. Click the pencil (✏️) icon to edit, or use "Add file" to upload a new product entry and its photo.
+2. Click the pencil (✏️) icon to edit, or use "Add file" to upload a new piece entry and its photo.
 3. Make your changes, then scroll down and save. GitHub will automatically offer to open a pull request for you (usually labeled "Propose changes") — just follow the prompts.
 
-This is the quickest option for a small text fix or a straightforward new product entry.
+This is the quickest option for a small text fix or a straightforward new piece entry.
 
-**Local way — if you're previewing your product entry first (per the steps above):**
+**Local way — if you're previewing your piece entry first (per the steps above):**
 
 1. Create a new branch — think of this as a separate workspace for your changes so you don't affect the live site directly:
 
    ```
-   git checkout -b my-product-branch
+   git checkout -b my-piece-branch
    ```
 
 2. Add and commit your changes:
 
    ```
    git add .
-   git commit -m "Add my product"
+   git commit -m "Add my piece"
    ```
 
 3. Push your branch and open a pull request:
 
    ```
-   git push -u origin my-product-branch
+   git push -u origin my-piece-branch
    ```
 
    Then go to GitHub, and it will offer to open a pull request from your new branch.
 
 If you're using GitHub Desktop instead of the terminal, it has the same steps as clickable buttons: create a branch, commit your changes, push, and click "Create Pull Request."
 
-Either way, once your pull request is open, Lane will review it and merge it — and your product entry will go live on the site.
+Either way, once your pull request is open, Lane will review it and merge it — and your piece entry will go live on the site.
