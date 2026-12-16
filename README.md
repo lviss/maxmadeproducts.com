@@ -84,6 +84,19 @@ python3 scripts/bulk_import.py /path/to/folder-of-photos
 
 This creates one `content/piece_NNNNN/` bundle per image, each with the next free `id`, today's date, `draft = false`, and a placeholder title like "Piece 00028" — rename the title and write a real description for each piece afterwards. Run it once per new batch of photos; running it again on the same folder will re-import the same photos under new ids.
 
+## Fill in index.md for already-made piece folders
+
+If you've already created piece folders by hand (e.g. `content/piece_36/`, `content/piece_37/`) and dropped one or more photos into each, but haven't written an `index.md` yet, run:
+
+```
+bash scripts/generate_index.sh
+```
+
+This writes a new `index.md` into every immediate subfolder of `content/` that doesn't already have one, using the photos already in that folder: `id` comes from the trailing digits in the folder name (so `piece_36` becomes id `00036`), `title` is left empty for you to fill in, and each photo gets its own Markdown image line, auto-numbered when there's more than one. Folders that already have an `index.md`, or that have no photos yet, are left untouched (with a note printed explaining why). Options:
+
+- `--content-dir DIR` — scan a different folder instead of `content/`.
+- `--contact NAME` — add a `contact = 'NAME'` line to every piece folder processed in that run.
+
 ## Preview locally
 
 Before sharing your changes, you can see exactly how they'll look on the real site:
